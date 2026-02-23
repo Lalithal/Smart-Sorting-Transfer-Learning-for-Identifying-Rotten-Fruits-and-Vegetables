@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Inspect - NutriGaze</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="nav-inner">
+        <div class="logo">NUTRIGAZE</div>
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="/about">About</a>
+            <a href="/inspect">Inspect</a>
+        </div>
+    </div>
+</nav>
+
+
+<section class="inspect-section">
+    <div class="inspect-card">
+        <h2>🍎 Upload Image for Inspection</h2>
+        <p>Check whether your fruit is Fresh or Rotten using AI.</p>
+
+        <form action="/predict" method="POST" enctype="multipart/form-data">
+    
+    <input type="file" name="file" id="fileInput" required>
+    
+    <div id="previewContainer" style="margin-top:15px; display:none;">
+        <p style="color:white;">Selected Image:</p>
+        <img id="imagePreview" width="200" style="border-radius:10px;"/>
+    </div>
+
+    <br>
+    <button type="submit" class="inspect-btn">Predict Now</button>
+</form>
+
+<script>
+    const fileInput = document.getElementById("fileInput");
+    const previewContainer = document.getElementById("previewContainer");
+    const imagePreview = document.getElementById("imagePreview");
+
+    fileInput.addEventListener("change", function() {
+        const file = this.files[0];
+        if (file) {
+            const reader = new FileReader();
+
+            reader.addEventListener("load", function() {
+                imagePreview.setAttribute("src", this.result);
+                previewContainer.style.display = "block";
+            });
+
+            reader.readAsDataURL(file);
+        }
+    });
+</script>
+
+    </div>
+</section>
+
+</body>
+</html>

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Result - NutriGaze</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="nav-inner">
+        <div class="logo">NUTRIGAZE</div>
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="/about">About</a>
+            <a href="/inspect">Inspect</a>
+        </div>
+    </div>
+</nav>
+
+<section class="result-section">
+
+    <div class="result-card">
+
+        <h2>Inspection Result</h2>
+
+        <img src="/{{ image_path }}" class="result-image">
+
+        <h1 class="result-text 
+            {% if prediction == 'Fresh' %}
+                fresh
+            {% else %}
+                rotten
+            {% endif %}
+        ">
+            {{ prediction }}
+        </h1>
+
+        <p class="confidence">
+            Confidence: {{ confidence }}%
+        </p>
+
+        <a href="/inspect" class="again-btn">Inspect Another</a>
+
+    </div>
+
+</section>
+
+</body>
+</html>
