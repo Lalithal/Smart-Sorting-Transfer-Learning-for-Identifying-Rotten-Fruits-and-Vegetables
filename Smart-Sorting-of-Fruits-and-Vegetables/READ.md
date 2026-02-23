@@ -1,91 +1,122 @@
-# 🍎 Smart Sorting – Healthy vs Rotten Fruit Classification
+📌 Introduction
 
-Smart Sorting is a Deep Learning based web application that classifies fruits and vegetables as **Healthy** or **Rotten** using a trained CNN model.
+Smart Sorting is a Deep Learning-based web application that classifies fruits and vegetables into Healthy or Rotten categories.
 
-This project helps in automatic quality detection of food items using Image Classification.
+This project uses Transfer Learning with VGG16 to achieve high classification accuracy across 28 classes of fruits and vegetables.
 
----
+The application is built using:
+TensorFlow / Keras
+VGG16 Pretrained Model
+Flask (Backend)
+HTML, CSS (Frontend)
 
-## 🚀 Features
+🎯 Problem Statement
 
-- Upload fruit/vegetable image
-- Predict whether it is Healthy or Rotten
-- Clean and modern UI
-- Deep Learning model built using TensorFlow/Keras
-- Flask web application integration
+Manual sorting of fruits and vegetables is time-consuming and error-prone.
+This project aims to automate the classification of:
+Healthy Fruits & Vegetables
+Rotten Fruits & Vegetables
+using Computer Vision and Deep Learning.
+🧠 Model Used – VGG16
 
----
+We used:
 
-## 🧠 Technologies Used
+VGG16 Transfer Learning
+Pretrained on ImageNet
+include_top=False
+Frozen convolution layers
+Custom fully connected layers added
+Softmax output layer for 28 classes
+Model Details
+Input Size: 224 × 224 × 3
+Total Classes: 28
+Optimizer: Adam
+Loss Function: Categorical Crossentropy
+Validation Accuracy: ~82%
 
-- Python
-- TensorFlow / Keras
-- Flask
-- HTML5
-- CSS3
-- NumPy
-- Pickle
+📂 Dataset
 
----
+Total Classes: 28
 
-## 📂 Project Structure
+Categories include:
 
+Apple (Healthy / Rotten)
+Banana (Healthy / Rotten)
+Potato (Healthy / Rotten)
+Tomato (Healthy / Rotten)
+Strawberry (Healthy / Rotten)
+and more...
+
+Dataset Structure:
+dataset/
+│
+├── Apple__Healthy/
+├── Apple__Rotten/
+├── Banana__Healthy/
+├── Banana__Rotten/
+...
+🏗️ Project Structure:
 Smart_Sorting/
 │
-├── app.py
-├── train_model.py
-├── test_model.py
-├── healthy_vs_rotten.keras
-├── class_indices.pkl
-│
-├── templates/
-│ ├── index.html
-│ ├── inspect.html
-│ ├── output.html
-│ └── about.html
-│
+├── dataset/
 ├── static/
-│ └── CSS/
-│ └── style.css
+│   └── uploads/
+├── templates/
+│   ├── index.html
+│   ├── about.html
+│   ├── inspect.html
+│   └── output.html
 │
+├── train_model.py
+├── app.py
+├── fruit_vgg16_model.keras
+├── class_indices.pkl
 └── README.md
 
+⚙️ Installation & Setup (Using VS Code)
+🖥️ Requirements
 
-Then open browser and go to:
+Make sure you have:
+Python 3.10+
+VS Code installed
+Open VS Code
+Click File → Open Folder
 
-http://127.0.0.1:5000/
+🏋️ Training the Model:
+python train_model.py
 
+This will:
+Train VGG16 model
+Save model as fruit_vgg16_model.keras
+Save class mapping as class_indices.pkl
 
----
+🚀 Running the Flask Application
+python app.py
 
-## 🧪 Model Information
+Open browser:
 
-- Model Type: Convolutional Neural Network (CNN)
-- Framework: TensorFlow/Keras
-- Output Classes: Healthy / Rotten
-- Model File: `healthy_vs_rotten.keras`
+http://127.0.0.1:5000
 
----
+🔍 Prediction Flow
 
-## 📸 How It Works
+User uploads image
+Image resized to 224×224
+Image normalized (1/255)
+Passed to VGG16 model
+Softmax prediction generated
+Class label & confidence displayed
 
-1. User uploads an image.
-2. Image is preprocessed.
-3. Model predicts class.
-4. Result is displayed on output page with styled UI.
+📊 Results
 
----
+Training Accuracy: ~73%
+Validation Accuracy: ~82%
+Model Parameters: 27M+
+Efficient for multi-class classification
 
-## 🎯 Future Improvements
+🌟 Future Enhancements
 
-- Add more fruit/vegetable classes
-- Deploy on cloud (Render / Heroku / AWS)
-- Add real-time camera detection
-- Improve model accuracy
-
----
-
-
-## ⭐ If you like this project
-
-Give it a ⭐ on GitHub!
+Fine-tune last VGG16 layers
+Add data augmentation
+Deploy on Render / Heroku
+Add real-time camera prediction
+Convert model to TensorFlow Lite
